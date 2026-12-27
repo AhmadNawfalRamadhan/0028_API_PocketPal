@@ -122,6 +122,66 @@ Response:
 }
 ```
 
+## Audit Pengujian Backend
+
+Audit pengujian dilakukan pada **27 Desember 2026** menggunakan server lokal
+`http://localhost:3000/api`, database MySQL/MariaDB, dan rangkaian pengujian HTTP
+end-to-end.
+
+### Ringkasan Hasil
+
+| Item | Hasil |
+|---|---|
+| Status pengujian | **PASS** |
+| Health check | Lulus |
+| Autentikasi dan token | Lulus |
+| CRUD profil pengguna | Lulus |
+| CRUD species | Lulus |
+| CRUD pets | Lulus |
+| Otorisasi USER/ADMIN | Lulus |
+| Validasi dan response error | Lulus |
+
+### Cakupan Pengujian
+
+- Health check dan akses endpoint tanpa autentikasi.
+- Registrasi pengguna, duplicate username/email, login sukses, dan login gagal.
+- Perputaran refresh token, logout, dan pencabutan refresh token.
+- Pembacaan profil, perubahan username, perubahan password, dan penghapusan akun.
+- Pembatasan endpoint admin bagi pengguna dengan role `USER`.
+- Pembuatan akun admin, daftar pengguna, perubahan role, dan penghapusan pengguna oleh admin.
+- CRUD species: create, list, detail, update, dan delete.
+- CRUD pets: create, list, detail, update, dan delete.
+- Penghapusan species yang masih digunakan oleh pet harus ditolak dengan status `409`.
+- Penghapusan pet harus membuat detail pet kembali berstatus `404`.
+- Penghapusan species setelah pet dilepas harus berhasil.
+- Pembatasan penghapusan akun sendiri oleh admin.
+
+### Status HTTP yang Diverifikasi
+
+Pengujian memverifikasi respons sukses dan kegagalan yang relevan, termasuk:
+
+- `200 OK`
+- `201 Created`
+- `401 Unauthorized`
+- `403 Forbidden`
+- `404 Not Found`
+- `409 Conflict`
+- `422 Unprocessable Entity`
+
+### Temuan
+
+1. **Pengujian utama lulus.** Seluruh alur CRUD dan otorisasi yang diuji berjalan sesuai
+   ekspektasi.
+2. **Logout mencabut refresh token, tetapi access token tetap valid sampai kedaluwarsa.**
+   Ini adalah perilaku JWT stateless saat ini. Jika logout harus segera membatalkan
+   access token, backend perlu menambahkan mekanisme blacklist/revocation atau
+   perubahan strategi token.
+3. **Database dan data pengujian dibersihkan setelah pengujian.** Akun pengguna
+   sementara yang dibuat oleh rangkaian pengujian dihapus pada akhir pengujian.
+
+> Audit ini mencakup pengujian HTTP end-to-end pada lingkungan lokal. Pengujian
+> performa, load, dan eksploitasi keamanan belum termasuk dalam audit ini.
+
 ## Endpoint API
 
 Semua endpoint berada di bawah prefix `/api`.
