@@ -8,7 +8,18 @@ const LABEL_FIELD = {
   old_password: 'Password lama',
   new_password: 'Password baru',
   identifier: 'Email atau username',
-  role: 'Peran'
+  role: 'Peran',
+  name: 'Nama',
+  description: 'Deskripsi',
+  species_id: 'Spesies',
+  adopt_price: 'Harga adopsi',
+  base_hunger: 'Kenyang awal',
+  base_happiness: 'Bahagia awal',
+  base_cleanliness: 'Bersih awal',
+  base_energy: 'Energi awal',
+  image_url: 'Gambar',
+  sort: 'Pengurutan',
+  order: 'Urutan'
 };
 
 // Aplikasi hanya menampilkan field "message", jadi rincian per field digabung ke sana

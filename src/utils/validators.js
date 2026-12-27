@@ -23,9 +23,37 @@ function validatePassword(v) {
   return null;
 }
 
+function validateInt(v, { min, max, label }) {
+  if (typeof v !== 'number' || !Number.isInteger(v) || v < min || v > max) {
+    return `${label} harus bilangan bulat ${min} sampai ${max}`;
+  }
+  return null;
+}
+
+function validateText(v, { min = 0, max, label }) {
+  if (typeof v !== 'string') return `${label} harus berupa teks`;
+  const len = v.trim().length;
+  if (len < min || len > max) {
+    return min > 0 ? `${label} ${min} sampai ${max} karakter` : `${label} maksimal ${max} karakter`;
+  }
+  return null;
+}
+
+// Boleh kosong. Bila diisi harus URL http(s) maksimal 255 karakter
+function validateUrlOpsional(v, label) {
+  if (v === null || v === '') return null;
+  if (typeof v !== 'string' || v.length > 255 || !/^https?:\/\//i.test(v)) {
+    return `${label} harus berupa URL http(s) maksimal 255 karakter`;
+  }
+  return null;
+}
+
 /** pairs: [[field, pesanError|null], ...] -> [{field, message}] */
 function collect(pairs) {
   return pairs.filter(([, msg]) => msg).map(([field, message]) => ({ field, message }));
 }
 
-module.exports = { validateUsername, validateEmail, validatePassword, collect };
+module.exports = {
+  validateUsername, validateEmail, validatePassword,
+  validateInt, validateText, validateUrlOpsional, collect
+};

@@ -1,5 +1,8 @@
 require('dotenv').config();
 
+const angka = (v, awal) =>
+  v !== undefined && v !== '' && !Number.isNaN(Number(v)) ? Number(v) : awal;
+
 for (const k of ['JWT_SECRET', 'DB_NAME']) {
   if (!process.env[k]) {
     console.error(`Variabel ${k} belum diisi di file .env`);
@@ -23,6 +26,17 @@ module.exports = {
   accessTtl: process.env.ACCESS_TTL || '15m',            // REQ-AUTH-04
   refreshTtlDays: Number(process.env.REFRESH_TTL_DAYS) || 7,
   bcryptCost: Math.max(10, Number(process.env.BCRYPT_COST) || 10), // REQ-AUTH-02: minimal 10
+
+  // Aturan permainan (nilai awal, bisa diseimbangkan lewat .env: ISS-01)
+  decay: {                                                // pengurangan stat per jam (REQ-PET-06)
+    hunger: angka(process.env.DECAY_HUNGER, 5),
+    happiness: angka(process.env.DECAY_HAPPINESS, 3),
+    cleanliness: angka(process.env.DECAY_CLEANLINESS, 2),
+    energy: angka(process.env.DECAY_ENERGY, 2)
+  },
+  sleepMinutesPerEnergy: angka(process.env.SLEEP_MINUTES_PER_ENERGY, 2), // +1 energi per 2 menit tidur
+  maxPets: angka(process.env.MAX_PETS, 5),                               // REQ-PET-02
+
   admin: {
     username: process.env.ADMIN_USERNAME || 'admin',
     email: process.env.ADMIN_EMAIL || 'admin@pocketpal.local',
