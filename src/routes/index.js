@@ -11,6 +11,7 @@ router.use('/pets', require('./pets.routes'));
 router.use('/items', require('./items.routes'));
 router.use('/shop', require('./shop.routes'));
 router.use('/inventory', require('./inventory.routes'));
-// Rute rewards dan activities ditambahkan di sini
+router.use('/activities', require('./activities.routes'));
+// Rute rewards ditambahkan di sini
 
 module.exports = router;

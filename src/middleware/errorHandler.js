@@ -28,7 +28,12 @@ const LABEL_FIELD = {
   effect_energy: 'Efek energi',
   is_active: 'Status aktif',
   item_id: 'Item',
-  quantity: 'Jumlah'
+  quantity: 'Jumlah',
+  type: 'Aktivitas',
+  minutes: 'Durasi',
+  note: 'Catatan',
+  from: 'Dari tanggal',
+  to: 'Sampai tanggal'
 };
 
 // Aplikasi hanya menampilkan field "message", jadi rincian per field digabung ke sana
