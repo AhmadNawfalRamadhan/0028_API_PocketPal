@@ -19,7 +19,16 @@ const LABEL_FIELD = {
   base_energy: 'Energi awal',
   image_url: 'Gambar',
   sort: 'Pengurutan',
-  order: 'Urutan'
+  order: 'Urutan',
+  category: 'Kategori',
+  price: 'Harga',
+  effect_hunger: 'Efek kenyang',
+  effect_happiness: 'Efek bahagia',
+  effect_cleanliness: 'Efek bersih',
+  effect_energy: 'Efek energi',
+  is_active: 'Status aktif',
+  item_id: 'Item',
+  quantity: 'Jumlah'
 };
 
 // Aplikasi hanya menampilkan field "message", jadi rincian per field digabung ke sana

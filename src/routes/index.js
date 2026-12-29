@@ -8,6 +8,9 @@ router.use('/auth', require('./auth.routes'));
 router.use('/users', require('./users.routes'));
 router.use('/species', require('./species.routes'));
 router.use('/pets', require('./pets.routes'));
-// Rute items, shop, inventory, rewards, activities ditambahkan di sini
+router.use('/items', require('./items.routes'));
+router.use('/shop', require('./shop.routes'));
+router.use('/inventory', require('./inventory.routes'));
+// Rute rewards dan activities ditambahkan di sini
 
 module.exports = router;
