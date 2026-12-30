@@ -100,9 +100,7 @@ exports.create = asyncHandler(async (req, res) => {
        VALUES (?, ?, ?, ?, ?, ?, ?)`,
       [req.user.id, sp.id, name.trim(), sp.base_hunger, sp.base_happiness, sp.base_cleanliness, sp.base_energy]
     );
-    if (harga > 0) {
-      await conn.query('UPDATE users SET coins = coins - ? WHERE id = ?', [harga, req.user.id]);
-    }
+    await conn.query('UPDATE users SET coins = coins - ?, adopt_count = adopt_count + 1 WHERE id = ?', [harga, req.user.id]);
     const pet = await petService.ambilHewan(conn, hasil.insertId, req.user.id);
     await conn.commit();
 

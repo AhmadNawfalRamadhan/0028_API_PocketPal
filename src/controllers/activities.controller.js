@@ -121,11 +121,12 @@ exports.create = asyncHandler(async (req, res) => {
         xpBaru.level, xpBaru.xp, akhirTidur, sekarang, pet.id]
     );
 
-    let koin = users[0].coins;
-    if (xpBaru.bonusKoin > 0) {
-      await conn.query('UPDATE users SET coins = coins + ? WHERE id = ?', [xpBaru.bonusKoin, req.user.id]);
-      koin += xpBaru.bonusKoin;
-    }
+    // Bonus koin naik level + penghitung aktivitas (dipakai reward ACTIVITY_COUNT)
+    await conn.query(
+      'UPDATE users SET coins = coins + ?, activity_count = activity_count + 1 WHERE id = ?',
+      [xpBaru.bonusKoin, req.user.id]
+    );
+    const koin = users[0].coins + xpBaru.bonusKoin;
 
     const [ins] = await conn.query(
       `INSERT INTO activities

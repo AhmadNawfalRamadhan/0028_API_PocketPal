@@ -24,6 +24,19 @@ async function main() {
   await conn.query(fs.readFileSync(path.join(__dirname, 'schema.sql'), 'utf8'));
   console.log('Skema database siap.');
 
+  // Migrasi: penghitung untuk reward ADOPT_COUNT dan ACTIVITY_COUNT (aman dijalankan berulang)
+  const [kol] = await conn.query(
+    "SELECT COUNT(*) AS c FROM information_schema.columns WHERE table_schema = ? AND table_name = 'users' AND column_name = 'adopt_count'",
+    [env.db.database]
+  );
+  if (kol[0].c === 0) {
+    await conn.query('ALTER TABLE users ADD COLUMN adopt_count INT UNSIGNED NOT NULL DEFAULT 0 AFTER coins, ADD COLUMN activity_count INT UNSIGNED NOT NULL DEFAULT 0 AFTER adopt_count');
+    await conn.query(`UPDATE users u SET
+       u.adopt_count = (SELECT COUNT(*) FROM pets p WHERE p.user_id = u.id),
+       u.activity_count = (SELECT COUNT(*) FROM activities a JOIN pets p ON p.id = a.pet_id WHERE p.user_id = u.id)`);
+    console.log('Migrasi: kolom adopt_count dan activity_count ditambahkan.');
+  }
+
   // Spesies, item, reward (INSERT IGNORE: aman bila dijalankan lagi)
   for (const s of seed.species) {
     await conn.query(

@@ -33,7 +33,13 @@ const LABEL_FIELD = {
   minutes: 'Durasi',
   note: 'Catatan',
   from: 'Dari tanggal',
-  to: 'Sampai tanggal'
+  to: 'Sampai tanggal',
+  condition_type: 'Jenis syarat',
+  condition_value: 'Nilai syarat',
+  reward_coins: 'Hadiah koin',
+  reward_item_id: 'Hadiah item',
+  reward_item_qty: 'Jumlah item hadiah',
+  status: 'Status'
 };
 
 // Aplikasi hanya menampilkan field "message", jadi rincian per field digabung ke sana
